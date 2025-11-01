@@ -4,7 +4,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog"
 
 interface SummaryDialogProps {
@@ -18,27 +17,27 @@ export default function SummaryDialog({ summaryText, triggerText = "Show Summary
 
   useEffect(() => {
     if (summaryText) {
-        const points = summaryText
-        .split("<br>")
-        .map(point => point.replace(/^-+\s*/, '').trim()) // Remove leading dash and spaces
-        setSummaryPoints(points)
-        setOpen(true)
+      const points = summaryText.split("<br>").map(point => point.trim()).filter(p => p)
+      setSummaryPoints(points)
+      setOpen(true)
     }
-    }, [summaryText])
+  }, [summaryText])
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Summary</DialogTitle>
         </DialogHeader>
-        <ul className="list-disc pl-5 space-y-1 text-sm mt-2">
+        <div className="space-y-2 text-sm mt-2">
           {summaryPoints.length > 0 ? (
-            summaryPoints.map((point, idx) => <li key={idx}>{point}</li>)
+            summaryPoints.map((point, idx) => (
+              <p key={idx} dangerouslySetInnerHTML={{ __html: point }} />
+            ))
           ) : (
             <p className="text-muted-foreground">No summary available</p>
           )}
-        </ul>
+        </div>
       </DialogContent>
     </Dialog>
   )
