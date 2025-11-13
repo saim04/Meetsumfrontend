@@ -11,8 +11,8 @@ import { Toaster } from "@/components/ui/toaster";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Convo Meet",
-  description: "Video calling App",
+  title: "SummarEase",
+  description: "Automatic Summarization of Meetings and Educational Videos",
   icons: {
     icon: "/icons/logo.svg",
   },

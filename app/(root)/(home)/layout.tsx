@@ -5,8 +5,8 @@ import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
 
 export const metadata: Metadata = {
-  title: "Convo Meet",
-  description: 'A workspace for your team, powered by Stream Chat and Clerk.',
+  title: "SummarEase",
+  description: 'Automatic Summarization of Meetings and Educational Videos.',
 };
 
 const RootLayout = ({ children }: Readonly<{children: ReactNode}>) => {

@@ -21,6 +21,11 @@ export const sidebarLinks = [
     label: 'Recordings',
   },
   {
+    imgURL: '/icons/download.svg',
+    route: '/upload',
+    label: 'Upload Video',
+  },
+  {
     imgURL: '/icons/add-personal.svg',
     route: '/personal-room',
     label: 'Personal Room',
